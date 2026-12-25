@@ -4,7 +4,7 @@
 		class="group border-r border-outline-gray-1"
 		:collapsed="isCollapsed || null"
 		@update:collapsed="(collapsed) => (isCollapsed = !!collapsed)">
-		<SidebarHeader title="Builder" :logo="builderLogo" :menuItems="appMenuItems" class="px-1.5" />
+		<SidebarHeader title="Jatios" :logo="builderLogo" :menuItems="appMenuItems" class="px-1.5" />
 
 		<ScrollArea class="min-h-0 flex-1" viewport-class="px-2 pt-0.5 pb-2">
 			<nav class="space-y-0.5">
