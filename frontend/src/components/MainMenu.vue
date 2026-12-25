@@ -105,14 +105,6 @@ const mainMenuOptions = [
 				onClick: () => (builderStore.shortcutsModalOpen = true),
 				icon: "lucide-command",
 			},
-			{
-				label: __("Help"),
-				onClick: () => {
-					// @ts-ignore
-					window.open("https://t.me/frappebuilder");
-				},
-				icon: "lucide-info",
-			},
 		],
 	},
 ];
