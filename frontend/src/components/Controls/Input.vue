@@ -66,6 +66,8 @@ const props = withDefaults(
 		autofocus?: boolean;
 		disabled?: boolean;
 		selectOnFocus?: boolean;
+		// property controls pass it to every control. Kept off frappe-ui's inputs, which would show it as the value
+		defaultValue?: unknown;
 	}>(),
 	{
 		type: "text",

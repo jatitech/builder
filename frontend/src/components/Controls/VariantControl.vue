@@ -102,11 +102,12 @@ const handleKeyDown = (event: KeyboardEvent) => {
 };
 
 const rowRef = ref<HTMLElement | null>(null);
-const panelSelector = "[data-slot='content']";
+const panelSelector = ["popover", "menu", "select"].map((name) => `[data-slot='${name}-content']`).join(", ");
 
-// Menus and popovers opened from the row render outside it.
+// Menus, popovers and option lists opened from the row render outside it.
 const isInRow = (target: EventTarget | null) =>
-	target instanceof Element && (!!rowRef.value?.contains(target) || !!target.closest(panelSelector));
+	target instanceof Element &&
+	(!!rowRef.value?.contains(target) || !!target.closest(`${panelSelector}, [data-slot='combobox-content']`));
 
 // Focus that goes nowhere is a menu or popover closing, not the user leaving.
 const handleFocusOut = (event: FocusEvent) => {

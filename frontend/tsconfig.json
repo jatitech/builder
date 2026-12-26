@@ -28,10 +28,10 @@
       // @framework/ui is linked from the frappe repo beside this one, so its own
       // bare imports have no node_modules to walk up to
       "vue-router": ["../node_modules/vue-router"],
-      "frappe-ui": ["../node_modules/frappe-ui/src/index.ts"],
-      "frappe-ui/icons": ["../node_modules/frappe-ui/icons/index.ts"],
-      "frappe-ui/experimental": ["../node_modules/frappe-ui/experimental.ts"],
-      "frappe-ui/*": ["../node_modules/frappe-ui/*"]
+      "frappe-ui": ["./node_modules/frappe-ui/src/index.ts", "../node_modules/frappe-ui/src/index.ts"],
+      "frappe-ui/icons": ["./node_modules/frappe-ui/icons/index.ts", "../node_modules/frappe-ui/icons/index.ts"],
+      "frappe-ui/experimental": ["./node_modules/frappe-ui/experimental.ts", "../node_modules/frappe-ui/experimental.ts"],
+      "frappe-ui/*": ["./node_modules/frappe-ui/*", "../node_modules/frappe-ui/*"]
     },
     "lib": [
       "esnext",

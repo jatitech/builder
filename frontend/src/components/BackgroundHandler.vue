@@ -229,7 +229,7 @@ const getValue = (state: string | null) => getColorToken(state) ?? getDisplayVal
 
 const getControlAttrs = (state: string | null) => ({
 	displayValue: getDisplayValue(state),
-	class: getColorToken(state) ? "[&>div>div>input]:text-sm [&>div>div>input]:text-ink-violet-6" : "",
+	class: getColorToken(state) ? "[&_input]:text-sm [&_input]:text-ink-violet-6" : "",
 });
 
 const getColorOptions = async (query: string) =>

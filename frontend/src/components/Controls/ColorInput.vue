@@ -18,15 +18,10 @@
 					<div class="relative w-full">
 						<Tooltip :text="isCssVariable ? resolvedColor : undefined">
 							<Autocomplete
-								class="[&>div>input]:pl-8"
-								:class="{
-									'[&>div>div>input]:text-sm [&>div>div>input]:text-ink-violet-6 [&>div>input]:font-mono':
-										isCssVariable,
-								}"
+								:class="{ '[&_input]:text-sm [&_input]:text-ink-violet-6': isCssVariable }"
 								v-bind="events"
 								ref="colorInput"
 								:selectOnFocus="true"
-								:referenceElementSelector="autocompleteReferenceElementSelector"
 								@keydown.enter="handleEnter"
 								:placeholder="displayPlaceholder"
 								:modelValue="modelValue"
@@ -167,7 +162,6 @@ const props = withDefaults(
 		showColorVariableOptions?: boolean;
 		showPickerOnMount?: boolean;
 		popoverOffset?: number;
-		autocompleteReferenceElementSelector?: string;
 	}>(),
 	{
 		modelValue: null,

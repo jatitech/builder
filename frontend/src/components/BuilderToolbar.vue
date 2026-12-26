@@ -36,10 +36,10 @@
 		</Dialog>
 		<Dialog v-model="builderStore.showSettingsDialog" :dismissable="false" size="5xl" bare>
 			<template #default>
-				<DialogTitle class="sr-only">{{ __("Builder Settings") }}</DialogTitle>
-				<DialogDescription class="sr-only">
+				<FrappeDialog.Title class="sr-only">{{ __("Builder Settings") }}</FrappeDialog.Title>
+				<FrappeDialog.Description class="sr-only">
 					{{ __("Configure page and global settings for this project.") }}
-				</DialogDescription>
+				</FrappeDialog.Description>
 				<BuilderSettings
 					:initial-tab="builderStore.settingsActiveTab"
 					@close="builderStore.showSettingsDialog = false"></BuilderSettings>
@@ -52,7 +52,7 @@ import { __ } from "@/translation";
 import Dialog from "@/components/Controls/Dialog.vue";
 import { toolbarItems, type ToolbarRegion } from "@/components/ToolbarItems";
 import useBuilderStore from "@/stores/builderStore";
-import { DialogDescription, DialogTitle } from "reka-ui";
+import { Dialog as FrappeDialog } from "frappe-ui";
 import { defineAsyncComponent, ref } from "vue";
 
 const BuilderSettings = defineAsyncComponent(() => import("./BuilderSettings.vue"));
