@@ -2,7 +2,7 @@
 	<div ref="containerRef" class="group relative w-full" :class="[paddingClass, { disabled }]">
 		<Select
 			v-if="type === 'select'"
-			:modelValue="data as string"
+			:modelValue="selectValue"
 			@update:modelValue="(value) => (data = value as typeof data)"
 			:disabled="disabled"
 			v-bind="attrs" />
@@ -98,6 +98,15 @@ defineOptions({
 
 const attrs = useAttrs();
 const slots = useSlots();
+
+// frappe-ui's Select shows the placeholder for null; "" counts as a chosen value
+const selectValue = computed<string | null>(() => {
+	const options = (attrs.options ?? []) as Array<string | { value?: unknown }>;
+	const hasEmptyOption = options.some(
+		(option) => (typeof option === "string" ? option : option.value) === "",
+	);
+	return data.value === "" && !hasEmptyOption ? null : (data.value as string);
+});
 
 const containerRef = ref<HTMLElement | null>(null);
 const containerWidth = ref(Infinity);
