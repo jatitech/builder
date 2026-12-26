@@ -21,6 +21,11 @@ export function useAnchoredPopover(onChange?: (open: boolean) => void) {
 	};
 
 	const open = () => set(true);
+	// closing the popover returns focus to the row, which must not open it again
+	const openOnFocus = (event: FocusEvent) => {
+		const from = event.relatedTarget as HTMLElement | null;
+		if (!from?.closest("[data-slot='popover-content']")) open();
+	};
 	const close = () => set(false);
 	const toggle = (value?: boolean | Event) => {
 		if (value instanceof Event || value == null) value = !isOpen.value;
@@ -39,5 +44,5 @@ export function useAnchoredPopover(onChange?: (open: boolean) => void) {
 		close();
 	};
 
-	return { isOpen, open, close, toggle, onAnchorClick, onUpdateOpen };
+	return { isOpen, open, openOnFocus, close, toggle, onAnchorClick, onUpdateOpen };
 }

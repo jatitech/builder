@@ -13,7 +13,7 @@
 					:enableStates="true"
 					:allowDynamicValue="true"
 					:placeholder="__('None')"
-					@focus="open"
+					@focus="openOnFocus"
 					:getModelValue="() => getBoxShadowValue(null)"
 					:getVariantValue="(v: string) => getBoxShadowValue(v)"
 					:setVariantValue="handleSetVariant"
@@ -157,7 +157,7 @@ const SHADOW_CONTROLS = [
 ] as const;
 
 const activeState = ref<string | null>(null);
-const { isOpen, open, toggle, onAnchorClick, onUpdateOpen } = useAnchoredPopover();
+const { isOpen, open, openOnFocus, toggle, onAnchorClick, onUpdateOpen } = useAnchoredPopover();
 
 const openOnInputClick = (e: MouseEvent) => {
 	if (e.target instanceof HTMLInputElement) open();
