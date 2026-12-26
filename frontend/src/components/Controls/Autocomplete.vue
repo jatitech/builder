@@ -9,7 +9,7 @@
 			:filterable="false"
 			openOnFocus
 			:placeholder="placeholder"
-			class="group w-full menu-max-w-80"
+			class="group w-full menu-max-w-80 [&_input]:w-full"
 			:class="{ 'hover:!gap-[3px]': canShowArrows }"
 			:style="inputStyle"
 			@update:open="isOpen = $event"
@@ -184,9 +184,11 @@ const canShowArrows = computed(() => hasNumber.value && isStrictNumber.value);
 const displayOptions = computed(() => {
 	const query = searchQuery.value;
 	let options = optionEntries.value;
-	// getOptions has already matched its options against the query
-	if (!props.getOptions && !isUntouched(query)) {
-		options = allOptions.value.filter((opt) => opt.label.toLowerCase().includes(query.toLowerCase()));
+	if (!isUntouched(query)) {
+		const matches = (opt: Option) => opt.label.toLowerCase().includes(query.toLowerCase());
+		options = options
+			.map((entry) => ("group" in entry ? { ...entry, options: entry.options.filter(matches) } : entry))
+			.filter((entry) => ("group" in entry ? entry.options.length : matches(entry)));
 	}
 	if (props.showInputAsOption && query && !allOptions.value.some((opt) => opt.value === query)) {
 		options = [{ label: query, value: query }, ...options];

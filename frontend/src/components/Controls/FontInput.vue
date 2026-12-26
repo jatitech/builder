@@ -1,15 +1,18 @@
 <template>
 	<div class="relative w-full">
 		<Tooltip :text="isCssVariable ? resolvedFont : undefined">
-			<Autocomplete
-				ref="fontInput"
-				:modelValue="modelValue"
-				:displayValue="displayValue"
-				:placeholder="displayPlaceholder"
-				:getOptions="getOptions"
-				:actionButton="{ component: FontUploader }"
-				:inputStyle="inputStyle"
-				@update:modelValue="handleUpdate" />
+			<!-- Autocomplete emits focus without an event, which Tooltip needs, so Tooltip listens on this div -->
+			<div>
+				<Autocomplete
+					ref="fontInput"
+					:modelValue="modelValue"
+					:displayValue="displayValue"
+					:placeholder="displayPlaceholder"
+					:getOptions="getOptions"
+					:actionButton="{ component: FontUploader }"
+					:inputStyle="inputStyle"
+					@update:modelValue="handleUpdate" />
+			</div>
 		</Tooltip>
 	</div>
 </template>
