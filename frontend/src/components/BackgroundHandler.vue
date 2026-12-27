@@ -161,7 +161,7 @@ const colorPickerRef = ref<InstanceType<typeof ColorPicker> | null>(null);
 const handlePopoverToggle = (open: boolean) => {
 	if (!open) colorPickerRef.value?.commitRecentColor();
 };
-const { isOpen, open, toggle, onAnchorClick, onUpdateOpen } = useAnchoredPopover(handlePopoverToggle);
+const { isOpen, openOnFocus, toggle, onAnchorClick, onUpdateOpen } = useAnchoredPopover(handlePopoverToggle);
 
 // the swatch keeps focus off itself, so activeState still names the state the popover shows
 const toggleForState = (state: string | null) => {
@@ -191,7 +191,7 @@ const handleFocusIn = (e: FocusEvent) => {
 	updateActiveState(e);
 	const target = e.target as HTMLElement;
 	if (target.tagName !== "INPUT" || target.closest(".background-popover-body")) return;
-	if (hasImage(activeState.value)) open();
+	if (hasImage(activeState.value)) openOnFocus(e);
 };
 
 const getStyleKey = (prop: string, state: string | null = activeState.value) => {
@@ -229,7 +229,7 @@ const getValue = (state: string | null) => getColorToken(state) ?? getDisplayVal
 
 const getControlAttrs = (state: string | null) => ({
 	displayValue: getDisplayValue(state),
-	class: getColorToken(state) ? "[&>div>div>input]:text-sm [&>div>div>input]:text-ink-violet-6" : "",
+	class: getColorToken(state) ? "[&_input]:text-sm [&_input]:text-ink-violet-6" : "",
 });
 
 const getColorOptions = async (query: string) =>

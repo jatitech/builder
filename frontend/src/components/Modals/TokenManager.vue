@@ -1,7 +1,6 @@
 <!-- TODO: Refactor; split into manageable smaller files -->
 <template>
 	<DraggablePopup
-		class="token-manager-popup"
 		:modelValue="modelValue"
 		@update:modelValue="
 			(val) => {
@@ -122,7 +121,6 @@
 											v-if="isFontType"
 											class="w-full"
 											familiesOnly
-											referenceElementSelector=".token-manager-popup"
 											:modelValue="row.value || null"
 											:placeholder="VALUE_PLACEHOLDERS.Font"
 											@mousedown.stop
@@ -243,7 +241,6 @@
 											v-if="isEditing(row, 'value') && isFontType"
 											class="w-full"
 											familiesOnly
-											referenceElementSelector=".token-manager-popup"
 											:modelValue="row.value || null"
 											:placeholder="VALUE_PLACEHOLDERS.Font"
 											:ref="focusEditInput"
@@ -697,7 +694,7 @@ const handleFontEditFocusOut = (e: FocusEvent, row: Row) => {
 	const wrapper = e.currentTarget as HTMLElement;
 	const next = e.relatedTarget as HTMLElement | null;
 	// the options list is teleported to body, so it never sits inside the wrapper
-	if (next && (wrapper.contains(next) || next.closest(".combobox-content"))) return;
+	if (next && (wrapper.contains(next) || next.closest("[data-slot='combobox-content']"))) return;
 	cancelEdit(row);
 };
 
@@ -715,7 +712,7 @@ const handleNewRowFocusOut = (e: FocusEvent, row: Row) => {
 	const rowEl = e.currentTarget as HTMLElement;
 	const related = e.relatedTarget as HTMLElement | null;
 	// the font dropdown's options render outside the row (teleported to body)
-	if (related && (rowEl.contains(related) || related.closest(".combobox-content"))) return;
+	if (related && (rowEl.contains(related) || related.closest("[data-slot='combobox-content']"))) return;
 	createVariable(row);
 };
 

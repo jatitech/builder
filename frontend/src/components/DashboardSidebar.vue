@@ -109,10 +109,10 @@
 	</Sidebar>
 	<Dialog v-model="showSettingsDialog" :dismissable="false" size="5xl" bare>
 		<template #default>
-			<DialogTitle class="sr-only">{{ __("Global Builder Settings") }}</DialogTitle>
-			<DialogDescription class="sr-only">
+			<Dialog.Title class="sr-only">{{ __("Global Builder Settings") }}</Dialog.Title>
+			<Dialog.Description class="sr-only">
 				{{ __("Configure global settings for this builder project.") }}
-			</DialogDescription>
+			</Dialog.Description>
 			<BuilderSettings @close="showSettingsDialog = false" :onlyGlobal="true" bare />
 		</template>
 	</Dialog>
@@ -146,7 +146,6 @@ import {
 	SidebarLabel,
 } from "frappe-ui";
 import { TrialBanner } from "@framework/ui/components/TrialBanner";
-import { DialogDescription, DialogTitle } from "reka-ui";
 import { computed, defineAsyncComponent, h, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 

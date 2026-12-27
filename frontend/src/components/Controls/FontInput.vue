@@ -1,17 +1,18 @@
 <template>
 	<div class="relative w-full">
 		<Tooltip :text="isCssVariable ? resolvedFont : undefined">
-			<Autocomplete
-				ref="fontInput"
-				:modelValue="modelValue"
-				:displayValue="displayValue"
-				:placeholder="displayPlaceholder"
-				:getOptions="getOptions"
-				:actionButton="{ component: FontUploader }"
-				:inputStyle="inputStyle"
-				:referenceElementSelector="referenceElementSelector"
-				:optionsMinWidth="240"
-				@update:modelValue="handleUpdate" />
+			<!-- Autocomplete emits focus without an event, which Tooltip needs, so Tooltip listens on this div -->
+			<div>
+				<Autocomplete
+					ref="fontInput"
+					:modelValue="modelValue"
+					:displayValue="displayValue"
+					:placeholder="displayPlaceholder"
+					:getOptions="getOptions"
+					:actionButton="{ component: FontUploader }"
+					:inputStyle="inputStyle"
+					@update:modelValue="handleUpdate" />
+			</div>
 		</Tooltip>
 	</div>
 </template>
@@ -34,7 +35,6 @@ const props = withDefaults(
 		placeholder?: string;
 		// only real font families: token editors must not point a token at another token
 		familiesOnly?: boolean;
-		referenceElementSelector?: string;
 	}>(),
 	{
 		modelValue: null,
@@ -42,13 +42,6 @@ const props = withDefaults(
 );
 
 const emit = defineEmits(["update:modelValue"]);
-
-type FontOption = {
-	label: string;
-	value: string;
-	labelStyle?: () => { fontFamily: string } | undefined;
-	previewFont?: string;
-};
 
 const { fontTokens, resolveVariableValue, getVariableName } = useBuilderToken();
 const fontInput = ref<typeof Autocomplete | null>(null);
@@ -132,24 +125,23 @@ const getOptions = async (filterString: string) => {
 		fontQuery,
 	);
 
-	const options: FontOption[] = [];
-	if (tokenOptions.length) {
-		options.push({ label: __("Design tokens"), value: "_separator_0" }, ...tokenOptions);
-	}
-	if (userFontOptions.length) {
-		options.push({ label: __("Custom"), value: "_separator_1" }, ...userFontOptions);
-	}
-	if (defaultFontOptions.length) {
-		// the heading only earns its place once something sits under it
-		if (options.length) options.push({ label: __("Default"), value: "_separator_2" });
-		options.push(...defaultFontOptions);
-	}
-
-	// separators are the only entries without a preview
 	enqueuePreviewLoad(
-		options.flatMap((o) => (o.previewFont ? [{ font: o.previewFont, label: o.label }] : [])),
+		[...tokenOptions, ...userFontOptions, ...defaultFontOptions].map((o) => ({
+			font: o.previewFont,
+			label: o.label,
+		})),
 	);
-	return options;
+
+	return [
+		{ group: __("Design tokens"), options: tokenOptions },
+		{ group: __("Custom"), options: userFontOptions },
+		{
+			group: __("Default"),
+			// the heading only earns its place once another group sits above it
+			hideLabel: !tokenOptions.length && !userFontOptions.length,
+			options: defaultFontOptions,
+		},
+	].filter(({ options }) => options.length);
 };
 
 // a newly-saved Font token should appear in the list without reopening the panel

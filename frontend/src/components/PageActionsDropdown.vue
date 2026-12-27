@@ -43,7 +43,7 @@
 		]"
 		:size="size"
 		:align="align">
-		<!-- The slot content becomes the dropdown trigger (reka-ui as-child).
+		<!-- The slot content becomes the dropdown trigger.
 			 `open` goes through so a trigger that only shows on hover can stay put while its menu is up. -->
 		<template #default="triggerProps">
 			<slot v-bind="triggerProps" />

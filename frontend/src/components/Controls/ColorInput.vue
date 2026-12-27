@@ -17,44 +17,42 @@
 					<InputLabel v-if="label" class="w-1/3 min-w-[88px] shrink-0">{{ label }}</InputLabel>
 					<div class="relative w-full">
 						<Tooltip :text="isCssVariable ? resolvedColor : undefined">
-							<Autocomplete
-								class="[&>div>input]:pl-8"
-								:class="{
-									'[&>div>div>input]:text-sm [&>div>div>input]:text-ink-violet-6 [&>div>input]:font-mono':
-										isCssVariable,
-								}"
-								v-bind="events"
-								ref="colorInput"
-								:selectOnFocus="true"
-								:referenceElementSelector="autocompleteReferenceElementSelector"
-								@keydown.enter="handleEnter"
-								:placeholder="displayPlaceholder"
-								:modelValue="modelValue"
-								:displayValue="displayValue"
-								:getOptions="getOptions"
-								:actionButton="
-									modelValue && !isCssVariable && props.showColorVariableOptions
-										? {
-												label: __('Save as Token'),
-												icon: 'lucide-plus',
-												handler: openVariableDialog,
-											}
-										: undefined
-								"
-								@update:modelValue="handleColorUpdate">
-								<template #prefix>
-									<button
-										type="button"
-										class="size-4 cursor-pointer rounded-4 shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-4"
-										:aria-label="__('Open color picker')"
-										@click="togglePopover"
-										:style="{
-											background: modelValue
-												? resolvedColor
-												: `url(/assets/builder/images/color-circle.png) center / contain`,
-										}"></button>
-								</template>
-							</Autocomplete>
+							<!-- Autocomplete emits focus without an event, which Tooltip needs, so Tooltip listens on this div -->
+							<div>
+								<Autocomplete
+									:class="{ '[&_input]:text-sm [&_input]:text-ink-violet-6': isCssVariable }"
+									v-bind="events"
+									ref="colorInput"
+									:selectOnFocus="true"
+									@keydown.enter="handleEnter"
+									:placeholder="displayPlaceholder"
+									:modelValue="modelValue"
+									:displayValue="displayValue"
+									:getOptions="getOptions"
+									:actionButton="
+										modelValue && !isCssVariable && props.showColorVariableOptions
+											? {
+													label: __('Save as Token'),
+													icon: 'lucide-plus',
+													handler: openVariableDialog,
+												}
+											: undefined
+									"
+									@update:modelValue="handleColorUpdate">
+									<template #prefix>
+										<button
+											type="button"
+											class="size-4 cursor-pointer rounded-4 shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-4"
+											:aria-label="__('Open color picker')"
+											@click="togglePopover"
+											:style="{
+												background: modelValue
+													? resolvedColor
+													: `url(/assets/builder/images/color-circle.png) center / contain`,
+											}"></button>
+									</template>
+								</Autocomplete>
+							</div>
 						</Tooltip>
 					</div>
 				</div>
@@ -167,7 +165,6 @@ const props = withDefaults(
 		showColorVariableOptions?: boolean;
 		showPickerOnMount?: boolean;
 		popoverOffset?: number;
-		autocompleteReferenceElementSelector?: string;
 	}>(),
 	{
 		modelValue: null,

@@ -37,6 +37,13 @@
 		list-style: revert;
 		padding: revert;
 	}
+
+	/* frappe-ui's popups are native popovers and keep the browser's white, padded box */
+	[popover] {
+		padding: 0;
+		background: transparent;
+		color: inherit;
+	}
 }
 
 /* to match style of tip tap editor for new lines */
@@ -113,12 +120,6 @@ p:empty::before {
 	outline: 1px solid var(--outline-gray-4);
 	outline-offset: 3px;
 	border-radius: 2px;
-}
-
-/* frappe-ui popovers portal to <body> without a z-index; lift them above
-   DraggablePopup (z-20) so e.g. color pickers opened from within popups stay visible */
-.PopoverContent {
-	z-index: 30;
 }
 
 /* frappe-ui v1.0.0-beta.21 dimmed Switch labels to the shared InputLabel default

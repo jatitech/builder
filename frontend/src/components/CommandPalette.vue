@@ -1,12 +1,8 @@
 <template>
-	<DialogRoot :open="show" @update:open="onOpenChange">
-		<DialogPortal>
-			<DialogOverlay class="fixed inset-0 z-[100] bg-black-overlay-200 dark:bg-black-overlay-700" />
-			<DialogContent
-				class="fixed left-1/2 top-[10%] z-[100] w-full max-w-[560px] -translate-x-1/2 overflow-hidden rounded-5 bg-surface-base shadow-[0_24px_60px_-12px_rgba(0,0,0,0.25)] ring-1 ring-black/[0.06] focus-visible:outline-none dark:ring-white/[0.08]"
-				@open-auto-focus.prevent
-				@escape-key-down.prevent="onEscapeKey">
-				<DialogTitle class="sr-only">{{ __("Command Palette") }}</DialogTitle>
+	<Dialog :open="show" size="xl" padding-top="calc(10vh - 2rem)" bare @update:open="onOpenChange">
+		<template #default>
+			<div class="bg-surface-base" @keydown.esc="onEscapeKey">
+				<Dialog.Title class="sr-only">{{ __("Command Palette") }}</Dialog.Title>
 
 				<!-- Search bar -->
 				<div class="flex items-center border-b border-outline-gray-1 px-1">
@@ -21,7 +17,7 @@
 						<span class="lucide-chevron-right size-3 text-ink-gray-4" aria-hidden="true" />
 					</button>
 					<input
-						ref="inputRef"
+						autofocus
 						v-model="localQuery"
 						:placeholder="placeholder || (stepLabel ? __('Search...') : __('Search commands...'))"
 						class="w-full border-none bg-transparent py-3.5 pl-3 pr-4 text-base text-ink-gray-8 placeholder-ink-gray-4 outline-none ring-0 focus:outline-none focus:ring-0"
@@ -98,14 +94,14 @@
 						{{ __("Select") }}
 					</span>
 				</div>
-			</DialogContent>
-		</DialogPortal>
-	</DialogRoot>
+			</div>
+		</template>
+	</Dialog>
 </template>
 
 <script setup lang="ts">
 import { __ } from "@/translation";
-import { DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle } from "reka-ui";
+import { Dialog } from "frappe-ui";
 import { computed, nextTick, ref, watch } from "vue";
 
 export interface CommandPaletteItem {
@@ -159,7 +155,6 @@ watch(
 	},
 );
 
-const inputRef = ref<HTMLInputElement | null>(null);
 const listRef = ref<HTMLElement | null>(null);
 const activeIndex = ref(0);
 
@@ -220,13 +215,13 @@ function onOpenChange(val: boolean) {
 	}
 }
 
-function onEscapeKey() {
+function onEscapeKey(e: KeyboardEvent) {
 	if (localQuery.value) {
+		e.preventDefault();
 		localQuery.value = "";
 	} else if (props.stepLabel) {
+		e.preventDefault();
 		emit("back");
-	} else {
-		onOpenChange(false);
 	}
 }
 
@@ -237,13 +232,7 @@ function goBack() {
 watch(
 	() => props.show,
 	(val) => {
-		if (val) {
-			activeIndex.value = 0;
-			nextTick(() => {
-				inputRef.value?.focus();
-				inputRef.value?.select();
-			});
-		}
+		if (val) activeIndex.value = 0;
 	},
 );
 

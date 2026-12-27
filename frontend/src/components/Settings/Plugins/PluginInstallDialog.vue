@@ -6,7 +6,9 @@
 		bare
 		@update:modelValue="(value: boolean) => emit('update:open', value)">
 		<div class="bg-surface-elevation-2 p-5">
-			<DialogTitle as="h3" class="text-md-semibold text-ink-gray-9">{{ action }} {{ label }}?</DialogTitle>
+			<FrappeDialog.Title as="h3" class="text-md-semibold text-ink-gray-9">
+				{{ action }} {{ label }}?
+			</FrappeDialog.Title>
 			<p class="pt-2 text-p-sm text-ink-gray-6">
 				A plugin can change your pages and site data. Only {{ action.toLowerCase() }} plugins from sources you
 				trust.
@@ -22,8 +24,7 @@
 
 <script setup lang="ts">
 import Dialog from "@/components/Controls/Dialog.vue";
-import { Button } from "frappe-ui";
-import { DialogTitle } from "reka-ui";
+import { Button, Dialog as FrappeDialog } from "frappe-ui";
 
 defineProps<{ open: boolean; label: string; action: "Install" | "Enable" }>();
 
